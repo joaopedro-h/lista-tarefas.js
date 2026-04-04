@@ -3,6 +3,13 @@ const botao = document.getElementById("botaoAdicionar");
 const lista = document.getElementById("listaTarefas")
 
 botao.addEventListener("click", adicionarTarefa);
+
+input.addEventListener("keydown", function(event) { /* Adiciona possibilidade ao usuário de adicionar a tarefa apertando a tecla "Enter". */
+    if (event.key === "Enter") {
+        adicionarTarefa();
+    }
+});
+
 document.addEventListener("DOMContentLoaded", carregarTarefas); /* Adicionado para carregar a lista de tarefas. */
 
 function adicionarTarefa() {
