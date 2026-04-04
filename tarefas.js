@@ -3,6 +3,7 @@ const botao = document.getElementById("botaoAdicionar");
 const lista = document.getElementById("listaTarefas")
 
 botao.addEventListener("click", adicionarTarefa);
+document.addEventListener("DOMContentLoaded", carregarTarefas); /* Adicionado para carregar a lista de tarefas. */
 
 function adicionarTarefa() {
     
@@ -23,6 +24,7 @@ function adicionarTarefa() {
 
     botaoRemover.addEventListener("click", function () { /* Adicionado a função de remover ao botão de remoção. */
         li.remove();  /* Remove a lista criada. */
+        salvarTarefas(); 
     });
 
     
@@ -31,6 +33,47 @@ function adicionarTarefa() {
     li.appendChild(span); /* span foi adicionado dentro de li. */
     li.appendChild(botaoRemover); /* botaoRemover foi adicionado dentro de li. */
     lista.appendChild(li); /* li foi adicionado dentro lista. (listaTarefas no HTML) */
+    salvarTarefas();
 
     input.value = "";
+}
+
+function salvarTarefas() {
+    
+    const tarefas = [];
+
+    document.querySelectorAll("#listaTarefas li span").forEach(span => {
+        tarefas.push(span.textContent);
+
+        localStorage.setItem("tarefas", JSON.stringify(tarefas));
+
+    });
+
+}
+
+function carregarTarefas() {
+    
+    const tarefas = JSON.parse(localStorage.getItem("tarefas")) || [];
+
+    tarefas.forEach(tarefa => {
+
+        const li = document.createElement("li");
+
+        const span = document.createElement("span");
+        span.textContent = tarefa;
+            
+        const botaoRemover = document.createElement("button"); 
+        botaoRemover.textContent = "❌";  
+
+        botaoRemover.addEventListener("click", function () { 
+            li.remove();  
+            salvarTarefas(); 
+        });
+
+
+        li.appendChild(span); 
+        li.appendChild(botaoRemover); 
+        lista.appendChild(li); 
+
+    });
 }
