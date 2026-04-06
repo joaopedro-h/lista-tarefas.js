@@ -34,7 +34,7 @@ function adicionarTarefa() {
         salvarTarefas(); 
     });
 
-    
+
     /* appendChild() significa adicionar um elemento dentro de outro elemento. */
 
     li.appendChild(span); /* span foi adicionado dentro de li. */
@@ -45,42 +45,42 @@ function adicionarTarefa() {
     input.value = "";
 }
 
-function salvarTarefas() {
+function salvarTarefas() {  /* Função criada para salvar as tarefas do usuário. */
     
-    const tarefas = [];
+    const tarefas = [];  /* Criado uma variável com array para armazenar as tarefas. */
 
-    document.querySelectorAll("#listaTarefas li span").forEach(span => {
-        tarefas.push(span.textContent);
-
-        localStorage.setItem("tarefas", JSON.stringify(tarefas));
+    document.querySelectorAll("#listaTarefas li span").forEach(span => { /* "querySelectorAll" seleciona todos os elementos span que estão dentro de li, e forEach percorre cada elementro encontrado,  para cada span o código dentro de {} é executado.*/
+        tarefas.push(span.textContent); /* Aqui é adicionado o texto da tarefa para dentro do array. */
 
     });
-
+    
+    localStorage.setItem("tarefas", JSON.stringify(tarefas)); /*localStorage salva os dados no navegar e JSON.stringify transforma o array em string JSON. */
 }
 
-function carregarTarefas() {
+function carregarTarefas() {  /* Função criada para carregar as tarefas salvas do usuário. */
     
-    const tarefas = JSON.parse(localStorage.getItem("tarefas")) || [];
+    const tarefas = JSON.parse(localStorage.getItem("tarefas")) || []; /* Pega as tarefas salvas no navegar ou se não existir nada salvo cria um array vazio. */
+    /*Json.parse transforma o texto para array novamente. */
 
-    tarefas.forEach(tarefa => {
+    tarefas.forEach(tarefa => {  /* Percorre cada item do array e executa o código dentro de {}. */
 
-        const li = document.createElement("li");
+        const li = document.createElement("li"); /* Cria o "li". */
 
-        const span = document.createElement("span");
+        const span = document.createElement("span"); /* Cria o "span" que será adicionado dentro de "li" */
         span.textContent = tarefa;
             
-        const botaoRemover = document.createElement("button"); 
+        const botaoRemover = document.createElement("button"); /* Cria o "botaoRemover" que será adicionado dentro de "li" */
         botaoRemover.textContent = "❌";  
 
-        botaoRemover.addEventListener("click", function () { 
+        botaoRemover.addEventListener("click", function () { /* Toda vez que o botão de remover for clicado a tarefa será excluída. */
             li.remove();  
             salvarTarefas(); 
         });
 
 
-        li.appendChild(span); 
-        li.appendChild(botaoRemover); 
-        lista.appendChild(li); 
+        li.appendChild(span);  /* span foi adicionado dentro de li. */
+        li.appendChild(botaoRemover);  /* botaoRemover foi adicionado dentro de li. */
+        lista.appendChild(li);  /* li foi adicionado dentro lista. (listaTarefas no HTML) */
 
     });
 }
